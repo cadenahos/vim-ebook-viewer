@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 import * as fs from "fs";
-import { hideCursor, clearScreen, showCursor, moveTo, RESET } from "./utils";
-import { initRoot } from "./fs";
-import { render } from "./ui";
-import { setupInput } from "./input";
+import { hideCursor, clearScreen, showCursor, moveTo, RESET } from "./src/utils";
+import { initRoot } from "./src/fs";
+import { render } from "./src/ui";
+import { setupInput } from "./src/input";
 
 export function cleanup() {
   showCursor();

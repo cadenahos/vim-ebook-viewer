@@ -86,3 +86,34 @@ export function deleteSelectedEntries() {
 
   rebuildFlat();
 }
+
+export function moveSelectedEntries(destPath: string) {
+  const toMove = state.flatList.filter(e => e.selected);
+  const parentsToReload = new Set<Entry>();
+
+  for (const entry of toMove) {
+    try {
+      const targetPath = path.join(destPath, entry.name);
+      fs.renameSync(entry.fullPath, targetPath);
+      entry.selected = false;
+      if (entry.parent) {
+        parentsToReload.add(entry.parent);
+      }
+    } catch (e: any) {
+      state.statusMsg = `Error moving: ${e.message}`;
+      state.statusTimeout = setTimeout(() => { state.statusMsg = ""; rebuildFlat(); }, 4000);
+    }
+  }
+
+  for (const parent of parentsToReload) {
+    parent.children = loadChildren(parent);
+  }
+
+  // Also try to find the destination directory entry and reload it
+  const destEntry = state.flatList.find(e => e.fullPath === destPath);
+  if (destEntry && destEntry.children !== null) {
+    destEntry.children = loadChildren(destEntry);
+  }
+
+  rebuildFlat();
+}

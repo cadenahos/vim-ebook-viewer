@@ -9,7 +9,7 @@ export interface Entry {
   selected?: boolean;
 }
 
-export type AppMode = 'normal' | 'delete_confirm';
+export type AppMode = 'normal' | 'delete_confirm' | 'move_confirm';
 
 export interface AppState {
   flatList: Entry[];
@@ -22,4 +22,6 @@ export interface AppState {
   statusMsg: string;
   statusTimeout: ReturnType<typeof setTimeout> | null;
   mode: AppMode;
+  pendingKeys: string;
+  moveTarget: string | null;
 }

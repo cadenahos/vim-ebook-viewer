@@ -11,6 +11,8 @@ export const state: AppState = {
   statusMsg: "",
   statusTimeout: null,
   mode: 'normal',
+  pendingKeys: "",
+  moveTarget: null,
 };
 
 export const constants = {

@@ -2,7 +2,7 @@ import { spawn } from "child_process";
 import * as path from "path";
 import { Entry } from "./types";
 import { state, constants } from "./state";
-import { buildFlat, loadChildren, deleteSelectedEntries } from "./fs";
+import { buildFlat, loadChildren, deleteSelectedEntries, moveSelectedEntries } from "./fs";
 import { render, showStatusMessage } from "./ui";
 
 export function rebuildFlat() {
@@ -115,5 +115,39 @@ export function confirmDelete(confirm: boolean) {
     showStatusMessage("Deletion cancelled");
   }
   state.mode = 'normal';
+  render();
+}
+
+export function promptMove() {
+  const selectedCount = state.flatList.filter(e => e.selected).length;
+  if (selectedCount === 0) {
+    showStatusMessage("No items selected to move");
+    return;
+  }
+  
+  const entry = state.flatList[state.cursor];
+  if (!entry) return;
+
+  if (!entry.isDir) {
+    showStatusMessage("Cursor must be on a directory to move files");
+    return;
+  }
+  
+  let destPath = entry.fullPath;
+  state.moveTarget = destPath;
+  state.mode = 'move_confirm';
+  render();
+}
+
+export function confirmMove(confirm: boolean) {
+  if (confirm && state.moveTarget) {
+    const selectedCount = state.flatList.filter(e => e.selected).length;
+    moveSelectedEntries(state.moveTarget);
+    showStatusMessage(`Moved ${selectedCount} item(s)`);
+  } else {
+    showStatusMessage("Move cancelled");
+  }
+  state.mode = 'normal';
+  state.moveTarget = null;
   render();
 }

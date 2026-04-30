@@ -39,6 +39,10 @@ export function renderFooter() {
   if (state.mode === 'delete_confirm') {
     const selectedCount = state.flatList.filter(e => e.selected).length;
     process.stdout.write(`${fg(255, 100, 100)}${BOLD} Delete ${selectedCount} selected item(s)? [y/n]${RESET}`);
+  } else if (state.mode === 'move_confirm' && state.moveTarget) {
+    const selectedCount = state.flatList.filter(e => e.selected).length;
+    const destName = path.basename(state.moveTarget) || '/';
+    process.stdout.write(`${fg(100, 255, 100)}${BOLD} Move ${selectedCount} item(s) to '${destName}'? [y/n]${RESET}`);
   } else if (state.statusMsg) {
     process.stdout.write(`${fg(255, 120, 120)} ${state.statusMsg}${RESET}`);
   } else {
@@ -48,6 +52,7 @@ export function renderFooter() {
       ["↵", "open file"],
       ["tab", "select"],
       ["d", "delete"],
+      ["mv", "move"],
       ["q", "quit"],
     ];
     const parts = keys

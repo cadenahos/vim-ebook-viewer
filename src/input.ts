@@ -1,9 +1,10 @@
 import * as readline from "readline";
 import { state } from "./state";
-import { cleanup } from "./vim-ebook";
+import { cleanup } from "../vim-ebook";
 import {
   moveDown, moveUp, openDir, closeDir, openFile,
-  toggleSelection, promptDelete, confirmDelete, ensureCursorVisible
+  toggleSelection, promptDelete, confirmDelete, ensureCursorVisible,
+  promptMove, confirmMove
 } from "./actions";
 import { render } from "./ui";
 import { clearScreen } from "./utils";
@@ -30,8 +31,31 @@ export function setupInput() {
       return;
     }
 
+    if (state.mode === 'move_confirm') {
+      if (key.name === 'y') {
+        confirmMove(true);
+      } else if (key.name === 'n' || key.name === 'escape') {
+        confirmMove(false);
+      }
+      return;
+    }
+
     const entry = state.flatList[state.cursor];
     if (!entry) return;
+
+    // Handle multi-key sequences like 'mv'
+    if (state.pendingKeys === 'm' && key.name === 'v') {
+      state.pendingKeys = '';
+      promptMove();
+      return;
+    }
+
+    if (key.name === "m") {
+      state.pendingKeys = 'm';
+      return; // wait for next key
+    } else {
+      state.pendingKeys = ''; // reset sequence if any other key is pressed
+    }
 
     if (key.name === "j" || key.name === "down") {
       moveDown();
