@@ -1,0 +1,17 @@
+{
+  "name": "vim-ebook",
+  "version": "1.0.0",
+  "description": "Terminal file browser for PDFs",
+  "main": "dist/vim-ebook.js",
+  "bin": {
+    "vim-ebook": "./dist/vim-ebook.js"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x dist/vim-ebook.js",
+    "start": "node dist/vim-ebook.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}
