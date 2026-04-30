@@ -1,0 +1,243 @@
+:root {
+  --bg-color: #0f1115;
+  --sidebar-bg: #16181d;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --accent-color: #6366f1;
+  --selection-bg: #2dd4bf20;
+  --cursor-bg: #334155;
+  
+  --color-dir: #60a5fa;
+  --color-pdf: #fb923c;
+  --color-file: #cbd5e1;
+  --color-selected: #f87171;
+  --color-danger: #f87171;
+  --color-success: #4ade80;
+  --color-key: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 350px;
+  min-width: 300px;
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #1e222a;
+}
+
+.header {
+  padding: 20px 16px;
+  border-bottom: 1px solid #1e222a;
+  -webkit-app-region: drag; /* allows dragging the window from here */
+}
+
+.header-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-success);
+  margin-bottom: 4px;
+}
+
+.header-path {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Fira Code', monospace;
+}
+
+.entries-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+/* Hide scrollbar */
+.entries-container::-webkit-scrollbar {
+  width: 6px;
+}
+.entries-container::-webkit-scrollbar-thumb {
+  background-color: #334155;
+  border-radius: 4px;
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  padding: 6px 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.entry-row.cursor {
+  background-color: var(--cursor-bg);
+}
+
+.entry-row.selected {
+  background-color: var(--selection-bg);
+}
+
+.entry-icon {
+  margin-right: 8px;
+  font-size: 0.9rem;
+  width: 16px;
+  text-align: center;
+}
+
+.entry-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.color-dir { color: var(--color-dir); }
+.color-pdf { color: var(--color-pdf); }
+.color-file { color: var(--color-file); }
+.color-selected { color: var(--color-selected); font-weight: bold; }
+.color-root { color: var(--color-key); font-weight: bold; }
+
+/* Footer */
+.footer {
+  padding: 12px 16px;
+  border-top: 1px solid #1e222a;
+  font-size: 0.8rem;
+  background-color: #0d0f12;
+  min-height: 44px;
+}
+
+.footer .key {
+  color: var(--color-key);
+  font-weight: bold;
+}
+
+.footer .desc {
+  color: var(--text-secondary);
+}
+
+.footer-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.footer-msg {
+  font-weight: 600;
+}
+.msg-danger { color: var(--color-danger); }
+.msg-success { color: var(--color-success); }
+
+/* Main View */
+.main-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: #242424;
+}
+
+webview {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.empty-state .icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state h2 {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+/* Welcome Overlay */
+.welcome-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.welcome-modal {
+  background-color: var(--sidebar-bg);
+  padding: 40px;
+  border-radius: 12px;
+  border: 1px solid #1e222a;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.welcome-modal h1 {
+  font-size: 2rem;
+  color: var(--color-success);
+  margin-bottom: 16px;
+}
+
+.welcome-modal p {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.welcome-modal button {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+}
+
+.welcome-modal button:hover {
+  background-color: #4f46e5;
+}
+

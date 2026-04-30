@@ -2,16 +2,20 @@
   "name": "vim-ebook",
   "version": "1.0.0",
   "description": "Terminal file browser for PDFs",
-  "main": "dist/vim-ebook.js",
+  "main": "dist/src/main.js",
   "bin": {
-    "vim-ebook": "./dist/vim-ebook.js"
+    "vim-ebook": "./dist/src/main.js"
   },
   "scripts": {
-    "build": "tsc && chmod +x dist/vim-ebook.js",
-    "start": "node dist/vim-ebook.js"
+    "build": "tsc",
+    "start": "electron ."
   },
   "devDependencies": {
-    "typescript": "^5.0.0",
-    "@types/node": "^20.0.0"
+    "@types/node": "^20.0.0",
+    "electron": "^41.3.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.7.284"
   }
 }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>vim-ebook</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <div class="sidebar">
+      <div class="header">
+        <div class="header-title">📚 vim-ebook</div>
+        <div class="header-path" id="root-path">Loading...</div>
+      </div>
+      <div class="entries-container" id="entries">
+        <!-- Rendered by TypeScript -->
+      </div>
+      <div class="footer" id="footer">
+        <!-- Keyboard hints / prompts -->
+      </div>
+    </div>
+    <div class="main-view">
+      <iframe id="pdf-viewer" src="about:blank" style="width: 100%; height: 100%; border: none; opacity: 0;"></iframe>
+      <div class="empty-state" id="empty-state">
+        <div class="icon">📖</div>
+        <h2>Select a PDF to read</h2>
+        <p>Use j/k to navigate and Enter to open</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="welcome-overlay" class="welcome-overlay">
+    <div class="welcome-modal">
+      <h1>📚 vim-ebook</h1>
+      <p>Welcome! Select your library folder to begin reading.</p>
+      <button id="btn-select-lib">Select Library Folder</button>
+    </div>
+  </div>
+
+  <script>
+    require('./dist/src/renderer.js');
+  </script>
+</body>
+</html>

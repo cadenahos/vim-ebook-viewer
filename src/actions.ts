@@ -3,7 +3,11 @@ import * as path from "path";
 import { Entry } from "./types";
 import { state, constants } from "./state";
 import { buildFlat, loadChildren, deleteSelectedEntries, moveSelectedEntries } from "./fs";
-import { render, showStatusMessage } from "./ui";
+import { render } from "./renderer";
+
+export function showStatusMessage(msg: string) {
+  (window as any).showStatusMessage(msg);
+}
 
 export function rebuildFlat() {
   state.flatList = buildFlat(state.rootEntries);
@@ -69,24 +73,7 @@ export function closeDir(entry: Entry) {
   render();
 }
 
-export function openFile(entry: Entry) {
-  const ext = path.extname(entry.name).toLowerCase();
-  if (ext === ".pdf") {
-    try {
-      // spawn zathura detached
-      const child = spawn("zathura", [entry.fullPath], {
-        detached: true,
-        stdio: "ignore",
-      });
-      child.unref();
-      showStatusMessage(`Opening with zathura: ${entry.name}`);
-    } catch {
-      showStatusMessage(`ERROR: zathura not found or failed to open file`);
-    }
-  } else {
-    showStatusMessage(`Not a PDF — only .pdf files can be opened`);
-  }
-}
+
 
 export function toggleSelection() {
   const entry = state.flatList[state.cursor];
