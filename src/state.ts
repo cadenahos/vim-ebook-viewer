@@ -1,6 +1,8 @@
 import { AppState } from './types';
 
 export const state: AppState = {
+  recentFiles: [],
+  recentExpanded: true,
   flatList: [],
   cursor: 0,
   scrollOffset: 0,
@@ -16,9 +18,9 @@ export const state: AppState = {
 };
 
 export const constants = {
-  HEADER_LINES: 3,
+  HEADER_LINES: 2,
   FOOTER_LINES: 2,
   get VISIBLE_ROWS() {
-    return state.termRows - this.HEADER_LINES - this.FOOTER_LINES;
+    return Math.max(1, state.termRows - this.HEADER_LINES - this.FOOTER_LINES);
   }
 };

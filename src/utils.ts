@@ -40,6 +40,14 @@ export function clearLine() {
   process.stdout.write("\x1b[2K");
 }
 
+export function enterAltScreen() {
+  process.stdout.write("\x1b[?1049h");
+}
+
+export function exitAltScreen() {
+  process.stdout.write("\x1b[?1049l");
+}
+
 export function truncate(str: string, maxLen: number): string {
   if (str.length <= maxLen) return str;
   return str.slice(0, maxLen - 1) + "…";

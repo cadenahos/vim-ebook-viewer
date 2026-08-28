@@ -7,11 +7,15 @@ export interface Entry {
   children: Entry[] | null; // null = not loaded yet
   parent: Entry | null;
   selected?: boolean;
+  isRecent?: boolean;
+  isHeader?: boolean;
 }
 
 export type AppMode = 'normal' | 'delete_confirm' | 'move_confirm';
 
 export interface AppState {
+  recentFiles: { name: string; fullPath: string }[];
+  recentExpanded: boolean;
   flatList: Entry[];
   cursor: number;
   scrollOffset: number;
